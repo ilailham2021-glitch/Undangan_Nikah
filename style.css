@@ -1,0 +1,999 @@
+/* =========================================
+   1. DESIGN TOKENS & VARIABLES
+   ========================================= */
+:root {
+  --color-primary: #43467F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #5B5E99;
+  --color-secondary-container: #E1E0FE;
+  --color-on-secondary-container: #62627B;
+  --color-tertiary: #6F5D09;
+  --color-surface: #FCF8FE;
+  --color-surface-low: #F6F2F8;
+  --color-surface-container: #F0EDF2;
+  --color-surface-high: #EAE7ED;
+  --color-surface-lowest: #FFFFFF;
+  --color-on-surface: #1B1B1F;
+  --color-on-surface-variant: #46464F;
+  --color-outline-variant: #C7C5D1;
+  --color-inverse-surface: #303034;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --transition-fast: 150ms ease-out;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-surface);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   3. ICONS & UTILITIES
+   ========================================= */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 20px;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+.text-primary { color: var(--color-primary); }
+.text-tertiary { color: var(--color-tertiary); }
+.text-muted { color: var(--color-on-surface-variant); }
+.italic { font-style: italic; }
+.block { display: block; }
+.max-prose { max-width: 65ch; }
+
+.border-bottom { border-bottom: 1px solid var(--color-outline-variant); }
+.border-y {
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+/* =========================================
+   4. TYPOGRAPHY
+   ========================================= */
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.headline-md {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+.title-md {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.subtitle-tertiary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-tertiary);
+}
+
+@media (min-width: 768px) {
+  .display-lg {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -0.5px;
+  }
+  .display-md {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.25px;
+  }
+  .headline-lg {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+/* =========================================
+   5. LAYOUT CONTAINERS & GRIDS
+   ========================================= */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.section-padding {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.section-alt {
+  background-color: var(--color-surface-low);
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flex-col-md { display: flex; flex-direction: column; gap: 16px; }
+.flex-col-lg { display: flex; flex-direction: column; gap: 24px; }
+.flex-col-xl { display: flex; flex-direction: column; gap: 32px; }
+
+.grid-2-col,
+.grid-2-col-sm,
+.grid-3-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.items-start { align-items: start; }
+
+@media (min-width: 640px) {
+  .grid-2-col-sm {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .grid-3-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-2-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================
+   6. HEADER & NAVIGATION
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.header-inner {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-menu {
+  border-top: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-low);
+  padding: 16px 24px;
+}
+
+.nav-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-link {
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .nav-desktop { display: flex; }
+  .mobile-only { display: none !important; }
+}
+
+/* =========================================
+   7. BUTTONS & BADGES
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-full);
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-sm {
+  padding: 8px 18px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-container);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-high);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-surface-high);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  padding: 6px 16px;
+}
+
+.badge-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge-count {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   8. HERO & COUNTDOWN
+   ========================================= */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.countdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.countdown-box {
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.countdown-num {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.card-frame {
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 8px;
+}
+
+.hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.guest-banner {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================
+   9. COUPLE, EVENTS & CARDS
+   ========================================= */
+.couple-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.crest-card {
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.crest-img {
+  width: 100%;
+  max-width: 280px;
+  border-radius: var(--radius-lg);
+}
+
+.couple-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .couple-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.card {
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-lg {
+  padding: 32px;
+  gap: 24px;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.event-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.event-meta {
+  border-top: 1px solid var(--color-outline-variant);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-row.items-start {
+  align-items: flex-start;
+}
+
+/* =========================================
+   10. GALLERY & LIGHTBOX
+   ========================================= */
+.gallery-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .gallery-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.gallery-card {
+  text-align: left;
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color var(--transition-fast);
+}
+
+.gallery-card:hover {
+  background-color: var(--color-surface-low);
+}
+
+.gallery-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.gallery-caption {
+  padding: 0 8px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(48, 48, 52, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-dialog {
+  max-width: 672px;
+  width: 100%;
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lightbox-image {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-low);
+}
+
+/* =========================================
+   11. RSVP FORM & WISHES FEED
+   ========================================= */
+.alert-success {
+  background-color: var(--color-secondary-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-lowest);
+  padding: 10px 16px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-secondary-container);
+}
+
+.input-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-on-surface-variant);
+}
+
+.form-input.has-icon {
+  padding-left: 40px;
+}
+
+.wishes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wish-card {
+  gap: 10px;
+}
+
+.wish-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wish-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-hadir {
+  background-color: var(--color-secondary-container);
+  color: var(--color-primary);
+}
+
+.status-neutral {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+/* =========================================
+   12. BANK CARDS & FOOTER
+   ========================================= */
+.bank-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bank-number {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer {
+  background-color: var(--color-surface-low);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.footer-inner {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* =========================================
+   13. GALERI DINAMIS OTOMATIS MENYESUAIKAN JUMLAH FOTO
+   ========================================= */
+.gallery-dynamic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* =========================================
+   14. PILIHAN TEMA LATAR & KONTRAS TEKS OTOMATIS
+   ========================================= */
+
+/* Tema 1: Lavender Light (Default) */
+html[data-theme="lavender-light"] {
+  --color-primary: #43467F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #5B5E99;
+  --color-secondary-container: #E1E0FE;
+  --color-on-secondary-container: #272A62;
+  --color-tertiary: #6F5D09;
+  --color-surface: #FCF8FE;
+  --color-surface-low: #F6F2F8;
+  --color-surface-container: #F0EDF2;
+  --color-surface-high: #EAE7ED;
+  --color-surface-lowest: #FFFFFF;
+  --color-on-surface: #1B1B1F;
+  --color-on-surface-variant: #46464F;
+  --color-outline-variant: #C7C5D1;
+}
+
+/* Tema 2: Sage Botanical (Hijau Lembut Terang) */
+html[data-theme="sage-botanical"] {
+  --color-primary: #2F5D46;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #41735A;
+  --color-secondary-container: #D8EDE2;
+  --color-on-secondary-container: #1A3B2B;
+  --color-tertiary: #7A5C12;
+  --color-surface: #F7FAF8;
+  --color-surface-low: #EEF5F1;
+  --color-surface-container: #E5EFE9;
+  --color-surface-high: #DCE8E1;
+  --color-surface-lowest: #FFFFFF;
+  --color-on-surface: #16211B;
+  --color-on-surface-variant: #405248;
+  --color-outline-variant: #BFD2C7;
+}
+
+/* Tema 3: Dusty Rose Romantic (Pink Pastel Terang) */
+html[data-theme="dusty-rose"] {
+  --color-primary: #8C3B53;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #A64E68;
+  --color-secondary-container: #FBE2E9;
+  --color-on-secondary-container: #591D30;
+  --color-tertiary: #7D5814;
+  --color-surface: #FFF9FA;
+  --color-surface-low: #FAF0F3;
+  --color-surface-container: #F4E6EA;
+  --color-surface-high: #EDDDE2;
+  --color-surface-lowest: #FFFFFF;
+  --color-on-surface: #24171B;
+  --color-on-surface-variant: #574147;
+  --color-outline-variant: #DFC3CB;
+}
+
+/* Tema 4: Warm Sand & Terracotta (Krem Hangat) */
+html[data-theme="warm-sand"] {
+  --color-primary: #8A4B2A;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #A65E38;
+  --color-secondary-container: #F7E5D9;
+  --color-on-secondary-container: #542912;
+  --color-tertiary: #6B5610;
+  --color-surface: #FCF9F5;
+  --color-surface-low: #F6EFE7;
+  --color-surface-container: #EFE5DA;
+  --color-surface-high: #E6D9CC;
+  --color-surface-lowest: #FFFFFF;
+  --color-on-surface: #231B15;
+  --color-on-surface-variant: #54463C;
+  --color-outline-variant: #D8C7B8;
+}
+
+/* Tema 5: Midnight Navy Gold (Latar Gelap -> Teks Terang Otomatis) */
+html[data-theme="midnight-navy"] {
+  --color-primary: #DEC56B;
+  --color-on-primary: #261E00;
+  --color-primary-container: #C7AD52;
+  --color-secondary-container: #252B42;
+  --color-on-secondary-container: #E2E6F5;
+  --color-tertiary: #E8D284;
+  --color-surface: #0F1422;
+  --color-surface-low: #151C2E;
+  --color-surface-container: #1C243B;
+  --color-surface-high: #252F4A;
+  --color-surface-lowest: #182034;
+  --color-on-surface: #F2F4FA;
+  --color-on-surface-variant: #BCC3D6;
+  --color-outline-variant: #313C59;
+}
+
+/* Tema 6: Emerald Royal Dark (Hijau Tua Gelap -> Teks Terang Otomatis) */
+html[data-theme="emerald-dark"] {
+  --color-primary: #86E3B5;
+  --color-on-primary: #063822;
+  --color-primary-container: #68C99A;
+  --color-secondary-container: #1A362A;
+  --color-on-secondary-container: #D7F5E6;
+  --color-tertiary: #E3C978;
+  --color-surface: #0C1A14;
+  --color-surface-low: #12241C;
+  --color-surface-container: #182E24;
+  --color-surface-high: #203B2F;
+  --color-surface-lowest: #14281F;
+  --color-on-surface: #EFF8F3;
+  --color-on-surface-variant: #B3CEC0;
+  --color-outline-variant: #2A4A3B;
+}
+
+/* Tema 7: Charcoal Noir Gold (Hitam Elegan -> Teks Terang Otomatis) */
+html[data-theme="charcoal-gold"] {
+  --color-primary: #E5C76B;
+  --color-on-primary: #292000;
+  --color-primary-container: #CFAF52;
+  --color-secondary-container: #2B2A2E;
+  --color-on-secondary-container: #F2EFE9;
+  --color-tertiary: #D6BA63;
+  --color-surface: #121214;
+  --color-surface-low: #19191C;
+  --color-surface-container: #212125;
+  --color-surface-high: #2B2B30;
+  --color-surface-lowest: #1C1C20;
+  --color-on-surface: #F5F4F0;
+  --color-on-surface-variant: #C2C0B8;
+  --color-outline-variant: #38383E;
+}
